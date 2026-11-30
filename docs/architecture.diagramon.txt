@@ -1,7 +1,7 @@
 # Comeback Thermometer architecture in Diagramon text format (https://github.com/dataengileb/diagramon).
 # The README diagram: which AWS services the project uses and where each one runs.
 # v2 adds the eval gate: deploy.sh runs the eval suite, and the gold evals use their own Glue database.
-# docs/architecture.png still shows v1's layout until this source is re-rendered in Diagramon.
+# The gate sits apart from the daily run: it runs on the maintainer's machine before each deploy.
 # Readable source; docs/architecture.diagramon.json is the same diagram with its layout: open it in Diagramon
 # and use Export > PNG to refresh docs/architecture.png. Truth: infra/template.yaml.
 # Colors: "Neon on Black" (black #000000, boxes #141414, lines #5A5A5A, text #F2F2F2 / #A8A8A8,
@@ -18,6 +18,7 @@ version: v2
 
 type flow: "Main data flow" color=#00E5FF width=3 particles=2
 type ctl: "Start and access" color=#5A5A5A width=2 particles=0
+type gate: "Eval gate · before each deploy" dash="2 4" color=#5A5A5A width=2 particles=0
 type alert: "Failure and cost alerts" dash="6 4" color=#FF4FB0 width=2 particles=1
 
 group ext "External APIs" color=#C9B8FF {
@@ -43,7 +44,7 @@ group aws "AWS account · free tier" color=#FFC9A8 {
   glue: Glue Data Catalog [aws/glue] "silver tables · projection"
   gold: Gold Iceberg tables [aws/s3] "gold_video_launch · gold_artist_daily"
   sns: SNS alert topic [aws/sns] "failed run or check"
-  evaldb: Eval database [aws/glue] "same tables over evals/ · gold evals only"
+  evaldb: Eval database [aws/glue] "same tables over evals/"
   budget: AWS Budgets [email] "alert on the first cent"
 }
 
@@ -53,7 +54,9 @@ group site "Static site · never calls AWS" color=#B5F2D0 {
 }
 
 mail: Alert email [user] "maintainer"
-gate: scripts/deploy.sh [user] "runs the eval suite · deploys only if green"
+group deploy "Before every deploy · not part of the daily run" color=#D9D9D9 {
+  gate: scripts/deploy.sh [user] "deploys only if evals pass"
+}
 
 sched -> sfn : StartExecution style=ctl
 fyt -> ssm : style=ctl
@@ -74,5 +77,5 @@ repo -> pages : publish_site.sh style=flow
 sfn -> sns : any failure style=alert
 sns -> mail : email style=alert
 budget -> mail : email style=alert
-gate -> evaldb : evals/gold.py style=ctl
-gate -> sfn : CloudFormation deploy style=ctl
+gate -> evaldb : evals/gold.py style=gate
+gate -> sfn : CloudFormation deploy style=gate

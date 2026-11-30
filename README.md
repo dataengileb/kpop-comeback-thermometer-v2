@@ -15,9 +15,9 @@ How strong is each new TWICE, NMIXX or tripleS launch at day 1, 7 and 28, compar
 3. A Lambda exports gold to a dated JSON file, which the static site reads. The site never calls AWS.
 4. **Before any deploy**, `deploy.sh` runs the eval suite: E1, E4–E6 locally, then E2–E4 in a separate Athena database with the production SQL.
 
-![Architecture as of v1: EventBridge Scheduler starts Step Functions daily, which runs three ingestion Lambdas into S3, Athena MERGEs into gold Iceberg tables, and export_site writes the JSON that GitHub Pages serves. v2 adds the eval gate and its Glue database, which are in the diagram source but not yet in this image.](docs/architecture.png)
+![Architecture: EventBridge Scheduler starts Step Functions daily, which runs three ingestion Lambdas into S3, an Athena MERGE into gold Iceberg tables, and export_site, which writes the JSON that GitHub Pages serves. Apart from the daily run, scripts/deploy.sh runs the eval suite against its own Glue eval database and deploys the CloudFormation stack only if every eval passes.](docs/architecture.png)
 
-Drawn with [Diagramon](https://github.com/dataengileb/diagramon). The image is v1's; [the source](docs/architecture.diagramon.txt) already includes v2's eval gate.
+Drawn with [Diagramon](https://github.com/dataengileb/diagramon) from [this source](docs/architecture.diagramon.txt). The dotted grey lines are the eval gate: `deploy.sh` runs before each deploy, never during the daily run, and the gold evals use a separate `_eval` database over `evals/`.
 
 ## What it is and what it isn't
 

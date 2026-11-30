@@ -15,9 +15,9 @@
 3. Una Lambda exporta gold a un JSON fechado, que el sitio estático lee. El sitio nunca llama a AWS.
 4. **Antes de cualquier despliegue**, `deploy.sh` corre la suite de evals: E1 y E4–E6 en local, y luego E2–E4 en una base de Athena aparte con el SQL de producción.
 
-![Arquitectura de la v1: EventBridge Scheduler inicia Step Functions cada día, que corre tres Lambdas de ingesta hacia S3; Athena hace MERGE en tablas Iceberg gold, y export_site escribe el JSON que sirve GitHub Pages. La v2 agrega la compuerta de evals y su base de Glue, que ya están en la fuente del diagrama pero todavía no en esta imagen.](docs/architecture.png)
+![Arquitectura: EventBridge Scheduler inicia Step Functions cada día, que corre tres Lambdas de ingesta hacia S3, un MERGE de Athena en tablas Iceberg gold y export_site, que escribe el JSON que sirve GitHub Pages. Aparte de la corrida diaria, scripts/deploy.sh corre la suite de evals contra su propia base de evals en Glue y despliega el stack de CloudFormation solo si pasan todas.](docs/architecture.png)
 
-Dibujado con [Diagramon](https://github.com/dataengileb/diagramon). La imagen es la de la v1; [la fuente](docs/architecture.diagramon.txt) ya incluye la compuerta de evals de la v2.
+Dibujado con [Diagramon](https://github.com/dataengileb/diagramon) a partir de [esta fuente](docs/architecture.diagramon.txt). Las líneas grises punteadas son la compuerta de evals: `deploy.sh` corre antes de cada despliegue, nunca en la corrida diaria, y los evals de gold usan una base `_eval` aparte sobre `evals/`.
 
 ## Lo que sí es y lo que no
 
