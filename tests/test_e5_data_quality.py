@@ -73,3 +73,38 @@ def test_one_failing_source_never_cancels_the_others():
         assert branch["States"][fallback["Next"]]["Type"] == "Pass"
         assert "'failed': true" in fallback["Output"]
     assert states["Ingest"]["Next"] == "CheckSources"
+
+
+@pytest.mark.parametrize("error", [TimeoutError("The read operation timed out"), ConnectionResetError("reset by peer")])
+def test_a_transient_network_error_is_retried(monkeypatch, error):
+    """v1, 30 Nov: a MusicBrainz read timeout was raised as TimeoutError, which the client did not retry,
+    so the source failed and the day's gold was not rebuilt."""
+    import io
+    from common import http
+    calls = []
+
+    def flaky(request, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise error
+        return io.BytesIO(b'{"ok": true}')
+
+    monkeypatch.setattr(http.urllib.request, "urlopen", flaky)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    assert http.get_json("https://example.org") == {"ok": True}
+    assert len(calls) == 2
+
+
+def test_a_client_error_is_not_retried(monkeypatch):
+    import urllib.error
+    from common import http
+    calls = []
+
+    def forbidden(request, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(request.full_url, 403, "quota", {}, None)
+
+    monkeypatch.setattr(http.urllib.request, "urlopen", forbidden)
+    with pytest.raises(urllib.error.HTTPError):
+        http.get_json("https://example.org")
+    assert len(calls) == 1
