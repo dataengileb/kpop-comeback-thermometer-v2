@@ -1,0 +1,60 @@
+"""E5 data quality: invalid records are set aside with a reason and counted, and the gate stops a bad day
+before silver (docs/evals.md)."""
+
+import pytest
+
+from common import run
+from common.contracts import split_valid
+
+
+@pytest.fixture
+def written(monkeypatch):
+    calls = {}
+    monkeypatch.setattr(run.storage, "put_jsonl", lambda key, rows: calls.__setitem__(key, rows))
+    monkeypatch.setenv("MAX_INVALID_RATIO", "0.25")
+    return calls
+
+
+def _record(playcount):
+    return {"snapshot_date": "2026-11-24", "artist": "twice", "listeners": 1, "playcount": playcount}
+
+
+def test_invalid_record_goes_to_quarantine_with_its_reason(written):
+    good = [_record(i) for i in range(4)]
+    summary = run.publish("lastfm_artist_stats", "lastfm_artist_stats", good + [_record("x")], "2026-11-24")
+    assert summary["valid"] == 4 and summary["invalid"] == 1
+    quarantined = written["quarantine/lastfm_artist_stats/snapshot_date=2026-11-24/part-0000.jsonl"]
+    assert quarantined[0]["errors"] == ["playcount: expected integer, got str"]
+    assert len(written["silver/lastfm_artist_stats/snapshot_date=2026-11-24/part-0000.jsonl"]) == 4
+
+
+def test_gate_stops_the_run_above_the_threshold_and_writes_no_silver(written):
+    with pytest.raises(run.QualityGateError):
+        run.publish("lastfm_artist_stats", "lastfm_artist_stats", [_record(1), _record("x")], "2026-11-24")
+    assert list(written) == ["quarantine/lastfm_artist_stats/snapshot_date=2026-11-24/part-0000.jsonl"]
+
+
+def test_gate_stops_the_run_on_an_empty_source(written):
+    with pytest.raises(run.QualityGateError):
+        run.publish("lastfm_artist_stats", "lastfm_artist_stats", [], "2026-11-24")
+
+
+def test_a_past_snapshot_date_is_never_overwritten():
+    with pytest.raises(ValueError, match="cannot be re-taken"):
+        run.snapshot_date({"snapshot_date": "2026-11-01"})
+
+
+@pytest.mark.parametrize("bad, reason", [
+    ({"video_id": "short"}, "video_id: does not match"),
+    ({"view_count": -1}, "view_count: -1 < 0"),
+    ({"artist": "itzy"}, "artist: 'itzy' not in"),
+    ({"market": "us"}, "market: 'us' not in"),
+    ({"published_at": "yesterday"}, "published_at: not a valid"),
+])
+def test_youtube_records_breaking_the_contract_are_caught(fixture, bad, reason):
+    from common.contracts import load_contract
+    from ingest_youtube.handler import to_records
+    mv = {"artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release"}
+    records = to_records([fixture("youtube_videos_page.json")], {"aaaaaaaaaa1": mv, "bbbbbbbbbb1": mv}, "2026-11-24")
+    _, invalid = split_valid([{**records[0], **bad}], load_contract("youtube_video_stats"))
+    assert any(e.startswith(reason) for e in invalid[0]["errors"]), invalid[0]["errors"]

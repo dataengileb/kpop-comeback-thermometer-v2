@@ -103,3 +103,4 @@ An out-of-date suite is worse than none: it passes while measuring behavior that
 | Date | Change | Result |
 | --- | --- | --- |
 | 2026-11-30 | Suite defined, before any code | Not run yet: no system to run against |
+| 2026-11-30 | Golden datasets and runners added | **Red, as expected.** E1, E4, E5 and E6 fail to import code that does not exist yet; E2–E4 in Athena cannot run without the stack. The coverage checks pass: every acceptance criterion has an eval, and every fixture case has expected values. |
