@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "youtube_video_stats",
+  "description": "One music video's cumulative counters on a snapshot date. Source: YouTube Data API v3 videos.list.",
+  "type": "object",
+  "required": ["snapshot_date", "artist", "video_id", "title", "published_at", "market", "video_type", "compare_with", "view_count"],
+  "properties": {
+    "snapshot_date": {"type": "string", "format": "date"},
+    "artist": {"type": "string", "enum": ["twice", "misamo", "nayeon", "jihyo", "chaeyoung", "tzuyu", "nmixx", "triples", "triples-aaa", "triples-kre", "triples-lovelution", "triples-evolution", "triples-aria", "triples-vv", "triples-infinity", "triples-msnz-sun", "triples-msnz-moon", "triples-msnz-neptune", "triples-msnz-zenith"]},
+    "market": {"type": "string", "enum": ["kr", "jp"]},
+    "video_type": {"type": "string", "enum": ["mv", "visual_clip"]},
+    "compare_with": {"type": "string", "enum": ["release"]},
+    "video_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{11}$"},
+    "title": {"type": "string", "minLength": 1},
+    "published_at": {"type": "string", "format": "date-time"},
+    "view_count": {"type": "integer", "minimum": 0},
+    "like_count": {"type": ["integer", "null"], "minimum": 0},
+    "comment_count": {"type": ["integer", "null"], "minimum": 0}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+  "video_types": [
+    {"type": "mv", "suffix": "(?:Official\\s+)?(?:M/?V|Music\\s+Video)", "compare_with": "release"},
+    {"type": "visual_clip", "suffix": "(?:Official\\s+)?Special\\s+Visual\\s+Clip", "compare_with": "release"}
+  ],
+  "channels": [
+    {"handle": "@JYPEntertainment", "market": "kr"},
+    {"handle": "@twicejapan_official", "market": "jp"},
+    {"handle": "@nmixxjapan_official", "market": "jp"},
+    {"handle": "@triplescosmos", "market": "kr"}
+  ],
+  "artists": [
+    {"slug": "twice", "name": "TWICE", "kind": "group", "parent": null, "lastfm_name": "TWICE", "musicbrainz_id": "8da127cc-c432-418f-b356-ef36210d82ac", "channels": ["@JYPEntertainment", "@twicejapan_official"], "extra_mv_ids": ["cKlEE_EYuNM"]},
+    {"slug": "misamo", "name": "MISAMO", "kind": "unit", "parent": "twice", "lastfm_name": "MISAMO", "musicbrainz_id": "e148e786-f078-49e2-a9fb-fd044bd68905", "channels": ["@JYPEntertainment", "@twicejapan_official"]},
+    {"slug": "nayeon", "name": "NAYEON", "kind": "solo", "parent": "twice", "lastfm_name": "NAYEON", "musicbrainz_id": "e107bde8-78f0-4646-8925-68007a15880e", "channels": ["@JYPEntertainment", "@twicejapan_official"]},
+    {"slug": "jihyo", "name": "JIHYO", "kind": "solo", "parent": "twice", "lastfm_name": "JIHYO", "musicbrainz_id": "9fc92dfd-8367-4a7e-88f5-18b24baa1b70", "channels": ["@JYPEntertainment", "@twicejapan_official"]},
+    {"slug": "chaeyoung", "name": "CHAEYOUNG", "kind": "solo", "parent": "twice", "lastfm_name": "CHAEYOUNG", "musicbrainz_id": "b37cfe02-c667-4c78-9c8c-f96944d1dff7", "channels": ["@JYPEntertainment", "@twicejapan_official"]},
+    {"slug": "tzuyu", "name": "TZUYU", "kind": "solo", "parent": "twice", "lastfm_name": "TZUYU", "musicbrainz_id": "468eaa07-e991-4c9e-bff2-f84be07c290d", "channels": ["@JYPEntertainment", "@twicejapan_official"]},
+    {"slug": "nmixx", "name": "NMIXX", "kind": "group", "parent": null, "lastfm_name": "NMIXX", "musicbrainz_id": "2d623e82-73e2-4179-9c44-e963980f2d58", "channels": ["@JYPEntertainment", "@nmixxjapan_official"]},
+    {"slug": "triples", "name": "tripleS", "kind": "group", "parent": null, "lastfm_name": "tripleS", "musicbrainz_id": "40017bd7-139b-4998-8688-9b2478ad3325", "channels": ["@triplescosmos"]},
+    {"slug": "triples-aaa", "name": "Acid Angel from Asia", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "2df0469f-b49e-4e4e-bfb4-0a98b399f5e2", "channels": ["@triplescosmos"], "title_names": ["Acid Angel from Asia", "AAA"], "titled_under_parent": true},
+    {"slug": "triples-kre", "name": "+(KR)ystal Eyes", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "35341980-6ac0-4613-931c-4493a0868254", "channels": ["@triplescosmos"], "title_names": ["+(KR)ystal Eyes"], "titled_under_parent": true},
+    {"slug": "triples-lovelution", "name": "LOVElution", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "6e8cc39f-510a-4a9f-b922-02015065ce2f", "channels": ["@triplescosmos"], "title_names": ["LOVElution"], "titled_under_parent": true},
+    {"slug": "triples-evolution", "name": "EVOLution", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "a25af4f3-7b88-49c9-89fc-19eefcd5097f", "channels": ["@triplescosmos"], "title_names": ["EVOLution"], "titled_under_parent": true},
+    {"slug": "triples-aria", "name": "Aria", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "6328a816-7739-4f93-982a-dedc4f9f5645", "channels": ["@triplescosmos"], "title_names": ["Aria"], "titled_under_parent": true},
+    {"slug": "triples-vv", "name": "Visionary Vision", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "9d3c669e-3520-42c9-8263-43acdaa37d4c", "channels": ["@triplescosmos"], "title_names": ["Visionary Vision"], "titled_under_parent": true},
+    {"slug": "triples-infinity", "name": "∞!", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "938ba282-c2f1-4193-af7a-c63a36f11175", "channels": ["@triplescosmos"], "title_names": ["∞!"], "titled_under_parent": true},
+    {"slug": "triples-msnz-sun", "name": "Sun", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "cad6bbbf-35e1-42e7-a9e3-a7502cc84ac3", "channels": ["@triplescosmos"], "title_names": ["msnz sun", "sun"], "titled_under_parent": true},
+    {"slug": "triples-msnz-moon", "name": "Moon", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "58ebbf3d-33c8-4b2b-86f9-d1eef514f414", "channels": ["@triplescosmos"], "title_names": ["msnz moon", "moon"], "titled_under_parent": true},
+    {"slug": "triples-msnz-neptune", "name": "Neptune", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "3ae4c52e-1ea0-4c77-a0c1-d2ff06c49fb6", "channels": ["@triplescosmos"], "title_names": ["msnz neptune", "neptune"], "titled_under_parent": true},
+    {"slug": "triples-msnz-zenith", "name": "Zenith", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "42a28c07-9e80-470e-995f-a43bbc7984b6", "channels": ["@triplescosmos"], "title_names": ["msnz zenith", "zenith"], "titled_under_parent": true}
+  ]
+}
