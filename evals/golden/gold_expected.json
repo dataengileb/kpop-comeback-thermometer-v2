@@ -1,0 +1,38 @@
+{
+  "about": "Worked out by hand from the definitions in docs/adr/0004 and the view rule in gold_fixture.json, never copied from the SQL's output. Ranks are within twice/kr/release unless noted; fixture0008 is the duplicate, fixture0007 and fixture0012 are not comparable.",
+  "gold_video_launch": {
+    "fixture0001": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-05", "last_snapshot_date": "2025-02-28", "views_latest": 550000,
+                    "views_d1": 20000, "views_d7": 80000, "views_d28": 290000, "rank_d1": 1, "rank_d7": 1, "rank_d28": 1, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0002": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-10", "last_snapshot_date": "2025-02-28", "views_latest": 250000,
+                    "views_d1": 10000, "views_d7": 45000, "views_d28": 145000, "rank_d1": 6, "rank_d7": 5, "rank_d28": 5, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0003": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-12", "last_snapshot_date": "2025-02-28", "views_latest": 144000,
+                    "views_d1": 6000, "views_d7": 21000, "views_d28": 87000, "rank_d1": 8, "rank_d7": 7, "rank_d28": 7, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0004": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-14", "last_snapshot_date": "2025-02-28", "views_latest": 322000,
+                    "views_d1": 14000, "views_d7": null, "views_d28": 203000, "rank_d1": 4, "rank_d7": null, "rank_d28": 3, "compared_d1": 8, "compared_d7": null, "compared_d28": 7},
+    "fixture0005": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-05", "last_snapshot_date": "2025-02-28", "views_latest": 55000,
+                    "views_d1": 2000, "views_d7": 8000, "views_d28": 29000, "rank_d1": 1, "rank_d7": 1, "rank_d28": 1, "compared_d1": 1, "compared_d7": 1, "compared_d28": 1},
+    "fixture0006": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-05", "last_snapshot_date": "2025-02-28", "views_latest": 2750000,
+                    "views_d1": 100000, "views_d7": 400000, "views_d28": 1450000, "rank_d1": 1, "rank_d7": 1, "rank_d28": 1, "compared_d1": 1, "compared_d7": 1, "compared_d28": 1},
+    "fixture0007": {"comparable": false, "is_duplicate": false, "first_snapshot_date": "2025-01-01", "last_snapshot_date": "2025-02-28", "views_latest": 1800000,
+                    "views_d1": null, "views_d7": null, "views_d28": null, "rank_d1": null, "rank_d7": null, "rank_d28": null, "compared_d1": null, "compared_d7": null, "compared_d28": null},
+    "fixture0008": {"comparable": true,  "is_duplicate": true,  "first_snapshot_date": "2025-01-05", "last_snapshot_date": "2025-02-28", "views_latest": 110000,
+                    "views_d1": 4000, "views_d7": 16000, "views_d28": 58000, "rank_d1": null, "rank_d7": null, "rank_d28": null, "compared_d1": null, "compared_d7": null, "compared_d28": null},
+    "fixture0009": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-20", "last_snapshot_date": "2025-02-28", "views_latest": 400000,
+                    "views_d1": 20000, "views_d7": 80000, "views_d28": 290000, "rank_d1": 1, "rank_d7": 1, "rank_d28": 1, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0010": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-02-20", "last_snapshot_date": "2025-02-28", "views_latest": 72000,
+                    "views_d1": 16000, "views_d7": 64000, "views_d28": null, "rank_d1": 3, "rank_d7": 3, "rank_d28": null, "compared_d1": 8, "compared_d7": 7, "compared_d28": null},
+    "fixture0011": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-25", "last_snapshot_date": "2025-02-28", "views_latest": 140000,
+                    "views_d1": 8000, "views_d7": 32000, "views_d28": 116000, "rank_d1": 7, "rank_d7": 6, "rank_d28": 6, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0012": {"comparable": false, "is_duplicate": false, "first_snapshot_date": "2025-01-01", "last_snapshot_date": "2025-02-28", "views_latest": 549000,
+                    "views_d1": null, "views_d7": null, "views_d28": null, "rank_d1": null, "rank_d7": null, "rank_d28": null, "compared_d1": null, "compared_d7": null, "compared_d28": null},
+    "fixture0013": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-01", "last_snapshot_date": "2025-02-28", "views_latest": 360000,
+                    "views_d1": 12000, "views_d7": 48000, "views_d28": 174000, "rank_d1": 5, "rank_d7": 4, "rank_d28": 4, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7}
+  },
+  "gold_artist_daily": [
+    {"artist": "nmixx", "snapshot_date": "2025-01-01", "listeners": 500,  "playcount": 2000, "listeners_change": null, "playcount_change": null},
+    {"artist": "nmixx", "snapshot_date": "2025-01-02", "listeners": 505,  "playcount": 2050, "listeners_change": 5,    "playcount_change": 50},
+    {"artist": "twice", "snapshot_date": "2025-01-01", "listeners": 1000, "playcount": 5000, "listeners_change": null, "playcount_change": null},
+    {"artist": "twice", "snapshot_date": "2025-01-02", "listeners": 1010, "playcount": 5100, "listeners_change": 10,   "playcount_change": 100},
+    {"artist": "twice", "snapshot_date": "2025-01-04", "listeners": 1030, "playcount": 5400, "listeners_change": 20,   "playcount_change": 300}
+  ]
+}

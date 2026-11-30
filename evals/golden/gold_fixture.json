@@ -1,0 +1,27 @@
+{
+  "about": "Synthetic silver for E2-E4. One snapshot per day from first to last, except the dates listed under missing. Views on a day = m * (age_days + 1) * 1000, where age_days counts UTC calendar days since published_at; likes = views / 100; comments = views / 1000.",
+  "first": "2025-01-01",
+  "last": "2025-02-28",
+  "videos": [
+    {"video_id": "fixture0001", "case": "clean launch", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"ALPHA\" M/V", "published_at": "2025-01-05T09:00:00Z", "m": 10, "missing": []},
+    {"video_id": "fixture0002", "case": "day 7 missing: use day 8", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"BRAVO\" M/V", "published_at": "2025-01-10T09:00:00Z", "m": 5, "missing": ["2025-01-17"]},
+    {"video_id": "fixture0003", "case": "days 7 and 8 missing: use day 6", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"CHARLIE\" M/V", "published_at": "2025-01-12T09:00:00Z", "m": 3, "missing": ["2025-01-19", "2025-01-20"]},
+    {"video_id": "fixture0004", "case": "days 6, 7 and 8 missing: day 7 empty", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"DELTA\" M/V", "published_at": "2025-01-14T09:00:00Z", "m": 7, "missing": ["2025-01-20", "2025-01-21", "2025-01-22"]},
+    {"video_id": "fixture0005", "case": "same release, Japan market", "artist": "twice", "market": "jp", "video_type": "mv", "compare_with": "release", "title": "TWICE「ALPHA -Japanese ver.-」Music Video", "published_at": "2025-01-05T09:00:00Z", "m": 1, "missing": []},
+    {"video_id": "fixture0006", "case": "soloist with far more views", "artist": "nayeon", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "NAYEON \"ECHO\" M/V", "published_at": "2025-01-05T09:00:00Z", "m": 50, "missing": []},
+    {"video_id": "fixture0007", "case": "released before the first snapshot", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"FOXTROT\" M/V", "published_at": "2024-12-01T09:00:00Z", "m": 20, "missing": []},
+    {"video_id": "fixture0008", "case": "same song uploaded twice, fewer views", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"ALPHA\" M/V (Re-upload)", "published_at": "2025-01-05T09:00:00Z", "m": 2, "missing": []},
+    {"video_id": "fixture0009", "case": "visual clip ranked with music videos; ties fixture0001", "artist": "twice", "market": "kr", "video_type": "visual_clip", "compare_with": "release", "title": "TWICE \"GOLF\" Special Visual Clip", "published_at": "2025-01-20T09:00:00Z", "m": 10, "missing": []},
+    {"video_id": "fixture0010", "case": "released 8 days before the last snapshot: day 28 empty", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"HOTEL\" M/V", "published_at": "2025-02-20T09:00:00Z", "m": 8, "missing": []},
+    {"video_id": "fixture0011", "case": "published 23:30 UTC: day 1 is the next UTC day", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"INDIA\" M/V", "published_at": "2025-01-25T23:30:00Z", "m": 4, "missing": []},
+    {"video_id": "fixture0012", "case": "first seen at age 2: not comparable", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"JULIET\" M/V", "published_at": "2024-12-30T09:00:00Z", "m": 9, "missing": []},
+    {"video_id": "fixture0013", "case": "first seen at age 1: comparable", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"KILO\" M/V", "published_at": "2024-12-31T09:00:00Z", "m": 6, "missing": []}
+  ],
+  "lastfm": [
+    {"artist": "twice", "snapshot_date": "2025-01-01", "listeners": 1000, "playcount": 5000},
+    {"artist": "twice", "snapshot_date": "2025-01-02", "listeners": 1010, "playcount": 5100},
+    {"artist": "twice", "snapshot_date": "2025-01-04", "listeners": 1030, "playcount": 5400},
+    {"artist": "nmixx", "snapshot_date": "2025-01-01", "listeners": 500, "playcount": 2000},
+    {"artist": "nmixx", "snapshot_date": "2025-01-02", "listeners": 505, "playcount": 2050}
+  ]
+}
