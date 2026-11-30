@@ -58,3 +58,18 @@ def test_youtube_records_breaking_the_contract_are_caught(fixture, bad, reason):
     records = to_records([fixture("youtube_videos_page.json")], {"aaaaaaaaaa1": mv, "bbbbbbbbbb1": mv}, "2026-11-24")
     _, invalid = split_valid([{**records[0], **bad}], load_contract("youtube_video_stats"))
     assert any(e.startswith(reason) for e in invalid[0]["errors"]), invalid[0]["errors"]
+
+
+def test_one_failing_source_never_cancels_the_others():
+    """v1, 25 Nov: Last.fm failed on one unit and the Parallel state cancelled YouTube and MusicBrainz."""
+    from pathlib import Path
+    from cfnlint.decode import cfn_yaml
+    template = cfn_yaml.load(str(Path(__file__).resolve().parent.parent / "infra" / "template.yaml"))
+    states = template["Resources"]["Pipeline"]["Properties"]["Definition"]["States"]
+    for branch in states["Ingest"]["Branches"]:
+        task = branch["States"][branch["StartAt"]]
+        fallback = task["Catch"][0]
+        assert fallback["ErrorEquals"] == ["States.ALL"]
+        assert branch["States"][fallback["Next"]]["Type"] == "Pass"
+        assert "'failed': true" in fallback["Output"]
+    assert states["Ingest"]["Next"] == "CheckSources"
