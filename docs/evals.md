@@ -105,3 +105,4 @@ An out-of-date suite is worse than none: it passes while measuring behavior that
 | 2026-11-30 | Suite defined, before any code | Not run yet: no system to run against |
 | 2026-11-30 | Golden datasets and runners added | **Red, as expected.** E1, E4, E5 and E6 fail to import code that does not exist yet; E2–E4 in Athena cannot run without the stack. The coverage checks pass: every acceptance criterion has an eval, and every fixture case has expected values. |
 | 2026-11-30 | Ingestion (config, matcher, contracts, quality gate) | **E1 and E5 green.** E1: precision, recall and field accuracy 1.000 on 681 labeled rows. E4 and E6 still fail to import the export; E2–E4 still need the stack. |
+| 2026-11-30 | Gold SQL, eval database, export Lambda, gated `deploy.sh` | **E4 (local) green; E6 export checks green.** E6 site checks still red, so `deploy.sh` refuses to deploy: the gate works before there is anything to protect. E2–E4 in Athena run on the first deploy. |
