@@ -1,6 +1,6 @@
 __pycache__/
 .pytest_cache/
-.venv/
+.venv
 infra/.packaged.yaml
 .DS_Store
 evals/review/
