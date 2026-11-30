@@ -109,3 +109,4 @@ An out-of-date suite is worse than none: it passes while measuring behavior that
 | 2026-11-30 | Static site | **All local evals green** (102 tests). E2–E4 in Athena: next, on the first deploy. |
 | 2026-11-30 | First deploy | **E2, E3, E4 green in Athena on the first run**, 13 videos and 5 Last.fm rows matching by hand-worked values. Checked that the eval can fail: four deliberately wrong expected values were each reported under the right eval. |
 | 2026-11-30 | Writing the v1 vs. v2 comparison | Two v1 incidents had no eval yet: one source failing must not cancel the others (added to E5), and stale Last.fm rows in the export (added to E6). 104 tests. |
+| 2026-11-30 | v1's run failed on a MusicBrainz read timeout that was never retried | New E5 cases written first and failing; then the HTTP client retries any `OSError`. 107 tests and E2–E4 green; deployed through the gate. |
