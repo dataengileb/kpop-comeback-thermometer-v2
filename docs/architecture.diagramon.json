@@ -3,372 +3,61 @@
   "title": "Comeback Thermometer",
   "direction": "LR",
   "routing": "elbow",
-  "docId": "d-9f9d421b56026388",
-  "edgeTypes": [
-    {
-      "id": "flow",
-      "label": "Main data flow",
-      "color": "#00E5FF",
-      "width": 3,
-      "particles": 2
-    },
-    {
-      "id": "ctl",
-      "label": "Start and access",
-      "color": "#5A5A5A",
-      "width": 2,
-      "particles": 0
-    },
-    {
-      "id": "alert",
-      "label": "Failure and cost alerts",
-      "dash": "6 4",
-      "color": "#FF4FB0",
-      "width": 2,
-      "particles": 1
-    }
-  ],
-  "meta": {
-    "version": "phase 3 of 3"
-  },
+  "docId": "d-0c13e7bda9eabcef",
+  "edgeTypes": [{"id":"flow","label":"Main data flow","color":"#00E5FF","width":3,"particles":2},{"id":"ctl","label":"Start and access","color":"#5A5A5A","width":2,"particles":0},{"id":"gate","label":"Eval gate · before each deploy","dash":"2 4","color":"#5A5A5A","width":2,"particles":0},{"id":"alert","label":"Failure and cost alerts","dash":"6 4","color":"#FF4FB0","width":2,"particles":1}],
+  "meta": {"version":"v2"},
   "groups": [
-    {
-      "id": "ext",
-      "label": "External APIs",
-      "color": "#C9B8FF"
-    },
-    {
-      "id": "aws",
-      "label": "AWS account · free tier",
-      "color": "#FFC9A8"
-    },
-    {
-      "id": "run",
-      "label": "Daily run · Step Functions calls everything in this box, in order",
-      "color": "#FFE9A8",
-      "parent": "aws"
-    },
-    {
-      "id": "ingest",
-      "label": "1 · Ingestion Lambdas in parallel · Python stdlib",
-      "color": "#A8D8FF",
-      "parent": "run"
-    },
-    {
-      "id": "site",
-      "label": "Static site · never calls AWS",
-      "color": "#B5F2D0"
-    }
+    { "id": "ext", "label": "External APIs", "color": "#C9B8FF" },
+    { "id": "aws", "label": "AWS account · free tier", "color": "#FFC9A8" },
+    { "id": "run", "label": "Daily run · Step Functions calls everything in this box, in order", "color": "#FFE9A8", "parent": "aws" },
+    { "id": "ingest", "label": "1 · Ingestion Lambdas in parallel · Python stdlib", "color": "#A8D8FF", "parent": "run" },
+    { "id": "site", "label": "Static site · never calls AWS", "color": "#B5F2D0" },
+    { "id": "deploy", "label": "Before every deploy · not part of the daily run", "color": "#D9D9D9" }
   ],
   "nodes": [
-    {
-      "id": "yt",
-      "label": "YouTube Data API v3",
-      "type": "web",
-      "sub": "API key",
-      "group": "ext",
-      "x": 1280,
-      "y": 80
-    },
-    {
-      "id": "lfm",
-      "label": "Last.fm API",
-      "type": "web",
-      "sub": "API key",
-      "group": "ext",
-      "x": 1280,
-      "y": 200
-    },
-    {
-      "id": "mb",
-      "label": "MusicBrainz API",
-      "type": "web",
-      "sub": "no key",
-      "group": "ext",
-      "x": 1280,
-      "y": 320
-    },
-    {
-      "id": "sched",
-      "label": "EventBridge Scheduler",
-      "type": "events",
-      "icon": "aws/eventbridge",
-      "sub": "daily 07:00 Mexico City",
-      "group": "aws",
-      "x": 0,
-      "y": 200
-    },
-    {
-      "id": "sfn",
-      "label": "Step Functions",
-      "type": "events",
-      "icon": "aws/stepfunctions",
-      "sub": "state machine Pipeline",
-      "group": "run",
-      "x": 320,
-      "y": 200
-    },
-    {
-      "id": "fyt",
-      "label": "ingest_youtube",
-      "type": "function",
-      "icon": "aws/lambda",
-      "group": "ingest",
-      "x": 640,
-      "y": 80
-    },
-    {
-      "id": "flfm",
-      "label": "ingest_lastfm",
-      "type": "function",
-      "icon": "aws/lambda",
-      "group": "ingest",
-      "x": 640,
-      "y": 200
-    },
-    {
-      "id": "fmb",
-      "label": "ingest_musicbrainz",
-      "type": "function",
-      "icon": "aws/lambda",
-      "group": "ingest",
-      "x": 640,
-      "y": 320
-    },
-    {
-      "id": "athena",
-      "label": "Athena workgroup",
-      "type": "analytics",
-      "icon": "aws/athena",
-      "sub": "2 · MERGE · checks · VACUUM",
-      "group": "run",
-      "x": 640,
-      "y": 480
-    },
-    {
-      "id": "fexp",
-      "label": "export_site",
-      "type": "function",
-      "icon": "aws/lambda",
-      "sub": "3 · dated site JSON",
-      "group": "run",
-      "x": 640,
-      "y": 800
-    },
-    {
-      "id": "ssm",
-      "label": "SSM Parameter Store",
-      "type": "monitor",
-      "icon": "aws/systemsmanager",
-      "sub": "API keys · SecureString",
-      "group": "aws",
-      "x": 640,
-      "y": -120
-    },
-    {
-      "id": "s3",
-      "label": "S3 data bucket",
-      "type": "storage",
-      "icon": "aws/s3",
-      "sub": "bronze · silver · quarantine · gold · exports",
-      "group": "aws",
-      "x": 960,
-      "y": 480
-    },
-    {
-      "id": "glue",
-      "label": "Glue Data Catalog",
-      "type": "analytics",
-      "icon": "aws/glue",
-      "sub": "silver tables · projection",
-      "group": "aws",
-      "x": 960,
-      "y": 640
-    },
-    {
-      "id": "gold",
-      "label": "Gold Iceberg tables",
-      "type": "storage",
-      "icon": "aws/s3",
-      "sub": "gold_video_launch · gold_artist_daily",
-      "group": "aws",
-      "x": 960,
-      "y": 800
-    },
-    {
-      "id": "sns",
-      "label": "SNS alert topic",
-      "type": "events",
-      "icon": "aws/sns",
-      "sub": "failed run or check",
-      "group": "aws",
-      "x": 320,
-      "y": 1000
-    },
-    {
-      "id": "budget",
-      "label": "AWS Budgets",
-      "type": "email",
-      "sub": "alert on the first cent",
-      "group": "aws",
-      "x": 0,
-      "y": 1000
-    },
-    {
-      "id": "repo",
-      "label": "site/data/",
-      "type": "storage",
-      "sub": "latest.json + dated copy",
-      "group": "site",
-      "x": 1280,
-      "y": 480
-    },
-    {
-      "id": "pages",
-      "label": "GitHub Pages",
-      "type": "web",
-      "sub": "gh-pages branch",
-      "group": "site",
-      "x": 1600,
-      "y": 480
-    },
-    {
-      "id": "mail",
-      "label": "Alert email",
-      "type": "user",
-      "sub": "maintainer",
-      "x": 160,
-      "y": 1200
-    }
+    { "id": "yt", "label": "YouTube Data API v3", "type": "web", "sub": "API key", "group": "ext", "x": 1440, "y": 80 },
+    { "id": "lfm", "label": "Last.fm API", "type": "web", "sub": "API key", "group": "ext", "x": 1440, "y": 200 },
+    { "id": "mb", "label": "MusicBrainz API", "type": "web", "sub": "no key", "group": "ext", "x": 1440, "y": 320 },
+    { "id": "sched", "label": "EventBridge Scheduler", "type": "events", "icon": "aws/eventbridge", "sub": "daily 07:00 Mexico City", "group": "aws", "x": 0, "y": 200 },
+    { "id": "sfn", "label": "Step Functions", "type": "events", "icon": "aws/stepfunctions", "sub": "state machine Pipeline", "group": "run", "x": 320, "y": 200 },
+    { "id": "fyt", "label": "ingest_youtube", "type": "function", "icon": "aws/lambda", "group": "ingest", "x": 640, "y": 80 },
+    { "id": "flfm", "label": "ingest_lastfm", "type": "function", "icon": "aws/lambda", "group": "ingest", "x": 640, "y": 200 },
+    { "id": "fmb", "label": "ingest_musicbrainz", "type": "function", "icon": "aws/lambda", "group": "ingest", "x": 640, "y": 320 },
+    { "id": "athena", "label": "Athena workgroup", "type": "analytics", "icon": "aws/athena", "sub": "2 · MERGE · checks · VACUUM", "group": "run", "x": 640, "y": 480 },
+    { "id": "fexp", "label": "export_site", "type": "function", "icon": "aws/lambda", "sub": "3 · dated site JSON", "group": "run", "x": 640, "y": 800 },
+    { "id": "ssm", "label": "SSM Parameter Store", "type": "monitor", "icon": "aws/systemsmanager", "sub": "API keys · SecureString", "group": "aws", "x": 640, "y": -120 },
+    { "id": "s3", "label": "S3 data bucket", "type": "storage", "icon": "aws/s3", "sub": "bronze · silver · quarantine · gold · exports", "group": "aws", "x": 960, "y": 480 },
+    { "id": "glue", "label": "Glue Data Catalog", "type": "analytics", "icon": "aws/glue", "sub": "silver tables · projection", "group": "aws", "x": 960, "y": 640 },
+    { "id": "gold", "label": "Gold Iceberg tables", "type": "storage", "icon": "aws/s3", "sub": "gold_video_launch · gold_artist_daily", "group": "aws", "x": 960, "y": 800 },
+    { "id": "sns", "label": "SNS alert topic", "type": "events", "icon": "aws/sns", "sub": "failed run or check", "group": "aws", "x": 320, "y": 1000 },
+    { "id": "evaldb", "label": "Eval database", "type": "analytics", "icon": "aws/glue", "sub": "same tables over evals/", "group": "aws", "x": 0, "y": -120 },
+    { "id": "budget", "label": "AWS Budgets", "type": "email", "sub": "alert on the first cent", "group": "aws", "x": 0, "y": 1000 },
+    { "id": "repo", "label": "site/data/", "type": "storage", "sub": "latest.json + dated copy", "group": "site", "x": 1280, "y": 480 },
+    { "id": "pages", "label": "GitHub Pages", "type": "web", "sub": "gh-pages branch", "group": "site", "x": 1600, "y": 480 },
+    { "id": "mail", "label": "Alert email", "type": "user", "sub": "maintainer", "x": 160, "y": 1200 },
+    { "id": "gate", "label": "scripts/deploy.sh", "type": "user", "sub": "deploys only if evals pass", "group": "deploy", "x": 320, "y": -360 }
   ],
   "edges": [
-    {
-      "id": "e1",
-      "from": "sched",
-      "to": "sfn",
-      "label": "StartExecution",
-      "style": "ctl"
-    },
-    {
-      "id": "e2",
-      "from": "fyt",
-      "to": "ssm",
-      "style": "ctl"
-    },
-    {
-      "id": "e3",
-      "from": "flfm",
-      "to": "ssm",
-      "style": "ctl"
-    },
-    {
-      "id": "e4",
-      "from": "yt",
-      "to": "fyt",
-      "label": "HTTPS",
-      "style": "flow"
-    },
-    {
-      "id": "e5",
-      "from": "lfm",
-      "to": "flfm",
-      "label": "HTTPS",
-      "style": "flow"
-    },
-    {
-      "id": "e6",
-      "from": "mb",
-      "to": "fmb",
-      "label": "HTTPS",
-      "style": "flow"
-    },
-    {
-      "id": "e7",
-      "from": "fyt",
-      "to": "s3",
-      "style": "flow"
-    },
-    {
-      "id": "e8",
-      "from": "flfm",
-      "to": "s3",
-      "style": "flow"
-    },
-    {
-      "id": "e9",
-      "from": "fmb",
-      "to": "s3",
-      "style": "flow"
-    },
-    {
-      "id": "e10",
-      "from": "s3",
-      "to": "athena",
-      "label": "silver/",
-      "style": "flow"
-    },
-    {
-      "id": "e11",
-      "from": "athena",
-      "to": "glue",
-      "label": "catalog",
-      "style": "ctl"
-    },
-    {
-      "id": "e12",
-      "from": "athena",
-      "to": "gold",
-      "label": "MERGE",
-      "style": "flow"
-    },
-    {
-      "id": "e13",
-      "from": "gold",
-      "to": "fexp",
-      "label": "SELECT via Athena",
-      "style": "flow"
-    },
-    {
-      "id": "e14",
-      "from": "fexp",
-      "to": "s3",
-      "label": "exports/",
-      "style": "flow"
-    },
-    {
-      "id": "e15",
-      "from": "s3",
-      "to": "repo",
-      "label": "fetch_export.sh",
-      "style": "flow"
-    },
-    {
-      "id": "e16",
-      "from": "repo",
-      "to": "pages",
-      "label": "publish_site.sh",
-      "style": "flow"
-    },
-    {
-      "id": "e17",
-      "from": "sfn",
-      "to": "sns",
-      "label": "any failure",
-      "style": "alert"
-    },
-    {
-      "id": "e18",
-      "from": "sns",
-      "to": "mail",
-      "label": "email",
-      "style": "alert"
-    },
-    {
-      "id": "e19",
-      "from": "budget",
-      "to": "mail",
-      "label": "email",
-      "style": "alert"
-    }
+    { "id": "e1", "from": "sched", "to": "sfn", "label": "StartExecution", "style": "ctl" },
+    { "id": "e2", "from": "fyt", "to": "ssm", "style": "ctl" },
+    { "id": "e3", "from": "flfm", "to": "ssm", "style": "ctl" },
+    { "id": "e4", "from": "yt", "to": "fyt", "label": "HTTPS", "style": "flow" },
+    { "id": "e5", "from": "lfm", "to": "flfm", "label": "HTTPS", "style": "flow" },
+    { "id": "e6", "from": "mb", "to": "fmb", "label": "HTTPS", "style": "flow" },
+    { "id": "e7", "from": "fyt", "to": "s3", "style": "flow" },
+    { "id": "e8", "from": "flfm", "to": "s3", "style": "flow" },
+    { "id": "e9", "from": "fmb", "to": "s3", "style": "flow" },
+    { "id": "e10", "from": "s3", "to": "athena", "label": "silver/", "style": "flow" },
+    { "id": "e11", "from": "athena", "to": "glue", "label": "catalog", "style": "ctl" },
+    { "id": "e12", "from": "athena", "to": "gold", "label": "MERGE", "style": "flow" },
+    { "id": "e13", "from": "gold", "to": "fexp", "label": "SELECT via Athena", "style": "flow" },
+    { "id": "e14", "from": "fexp", "to": "s3", "label": "exports/", "style": "flow" },
+    { "id": "e15", "from": "s3", "to": "repo", "label": "fetch_export.sh", "style": "flow" },
+    { "id": "e16", "from": "repo", "to": "pages", "label": "publish_site.sh", "style": "flow" },
+    { "id": "e17", "from": "sfn", "to": "sns", "label": "any failure", "style": "alert" },
+    { "id": "e18", "from": "sns", "to": "mail", "label": "email", "style": "alert" },
+    { "id": "e19", "from": "budget", "to": "mail", "label": "email", "style": "alert" },
+    { "id": "e20", "from": "gate", "to": "evaldb", "label": "evals/gold.py", "style": "gate" },
+    { "id": "e21", "from": "gate", "to": "sfn", "label": "CloudFormation deploy", "style": "gate" }
   ]
 }
