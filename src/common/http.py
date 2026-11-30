@@ -21,7 +21,9 @@ def get_json(url: str, params: dict | None = None, retries: int = 4, backoff: fl
         except urllib.error.HTTPError as err:
             if err.code not in RETRYABLE or attempt == retries:
                 raise
-        except urllib.error.URLError:
+        except OSError:
+            # URLError, a read TimeoutError and a ConnectionResetError are all OSError. A timeout
+            # while reading the response is not wrapped in URLError, so catching only that missed it.
             if attempt == retries:
                 raise
         time.sleep(backoff ** attempt)
