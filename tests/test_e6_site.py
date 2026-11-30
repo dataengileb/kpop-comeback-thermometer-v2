@@ -42,3 +42,10 @@ def test_question_matches_the_rfp_word_for_word():
     app = (SITE / "app.js").read_text(encoding="utf-8")
     for text in QUESTION.values():
         assert json.dumps(text, ensure_ascii=False) in app
+
+
+def test_export_drops_lastfm_rows_for_artists_no_longer_tracked_there(site_video):
+    """v1: MERGE never deletes, so tripleS units kept stale Last.fm rows after lastfm_name was set to null."""
+    rows = [{"artist": "twice", "listeners": 1}, {"artist": "triples-aaa", "listeners": 1}]
+    export = build_export("2026-11-26", load_artists(), [site_video()], rows)
+    assert [r["artist"] for r in export["lastfm"]] == ["twice"]

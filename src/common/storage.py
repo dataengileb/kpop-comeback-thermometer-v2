@@ -4,6 +4,7 @@ bronze/     what the API returned, untouched
 silver/     flattened records that passed their contract
 quarantine/ records that failed their contract, with the reasons
 gold/       Iceberg tables built from silver by Athena (see infra/template.yaml)
+evals/      the gold evals' fixture and tables, written only by evals/gold.py (docs/adr/0005)
 """
 
 import json

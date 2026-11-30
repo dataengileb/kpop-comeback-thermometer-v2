@@ -1,4 +1,5 @@
 # Local tooling only. The Lambdas use the Python runtime's built-in boto3 and the stdlib.
 boto3
+botocore[crt]  # needed by boto3 for `aws login` credentials
 pytest
 cfn-lint

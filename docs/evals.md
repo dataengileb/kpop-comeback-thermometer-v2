@@ -62,11 +62,11 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 
 ### E5 Data quality
 - **Input:** source responses recorded in `tests/fixtures/`, plus records broken on purpose. **Output:** the keys written and the error raised.
-- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, or a past date is overwritten.
+- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, a past date is overwritten, or one failing source cancels the other two (v1's incident of 25 Nov).
 
 ### E6 Site
 - **Input:** the export and the files in `site/`. **Output:** pass or fail per check.
-- **Failure modes:** an export row that breaks the `site_video` contract, a missing data date, a call to `amazonaws.com` or an AWS SDK in the site, or the question drifting from the RFP text.
+- **Failure modes:** an export row that breaks the `site_video` contract, Last.fm rows for an artist no longer tracked there, a missing data date, a call to `amazonaws.com` or an AWS SDK in the site, or the question drifting from the RFP text.
 
 ## 3. How each eval is graded
 
@@ -107,3 +107,5 @@ An out-of-date suite is worse than none: it passes while measuring behavior that
 | 2026-11-30 | Ingestion (config, matcher, contracts, quality gate) | **E1 and E5 green.** E1: precision, recall and field accuracy 1.000 on 681 labeled rows. E4 and E6 still fail to import the export; E2–E4 still need the stack. |
 | 2026-11-30 | Gold SQL, eval database, export Lambda, gated `deploy.sh` | **E4 (local) green; E6 export checks green.** E6 site checks still red, so `deploy.sh` refuses to deploy: the gate works before there is anything to protect. E2–E4 in Athena run on the first deploy. |
 | 2026-11-30 | Static site | **All local evals green** (102 tests). E2–E4 in Athena: next, on the first deploy. |
+| 2026-11-30 | First deploy | **E2, E3, E4 green in Athena on the first run**, 13 videos and 5 Last.fm rows matching by hand-worked values. Checked that the eval can fail: four deliberately wrong expected values were each reported under the right eval. |
+| 2026-11-30 | Writing the v1 vs. v2 comparison | Two v1 incidents had no eval yet: one source failing must not cancel the others (added to E5), and stale Last.fm rows in the export (added to E6). 104 tests. |
