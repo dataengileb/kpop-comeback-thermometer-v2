@@ -685,9 +685,25 @@ Resources:
           CheckSources:
             Type: Choice
             Choices:
-              - Condition: "{% $exists($states.input.failed) %}"
+              # YouTube and MusicBrainz answer the RFP's question: losing either stops the run.
+              - Condition: "{% $exists($states.input[failed = true and source != 'lastfm']) %}"
                 Next: NotifyFailure
+              # Last.fm is context. Since 1 Dec 2026 its API needs a paid Pro account (403, error 33),
+              # so its failure is reported and the run goes on with the last Last.fm figures in gold.
+              - Condition: "{% $exists($states.input[failed = true and source = 'lastfm']) %}"
+                Next: NotifyLastfmSkipped
             Default: BuildVideoLaunch
+          NotifyLastfmSkipped:
+            Type: Task
+            Resource: arn:aws:states:::sns:publish
+            Arguments:
+              TopicArn: "${AlertTopic}"
+              Subject: "Comeback Thermometer: Last.fm skipped, run continued"
+              Message: "{% $string($states.input[source = 'lastfm']) %}"
+            Catch:
+              - ErrorEquals: [States.ALL]
+                Next: BuildVideoLaunch
+            Next: BuildVideoLaunch
           BuildVideoLaunch:
             Type: Task
             Resource: arn:aws:states:::athena:startQueryExecution.sync

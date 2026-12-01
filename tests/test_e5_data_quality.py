@@ -108,3 +108,23 @@ def test_a_client_error_is_not_retried(monkeypatch):
     with pytest.raises(urllib.error.HTTPError):
         http.get_json("https://example.org")
     assert len(calls) == 1
+
+
+def test_lastfm_alone_never_stops_the_run():
+    """Since 1 Dec 2026 Last.fm answers every free-key call with 403 "Pro Required" (error 33). Last.fm is
+    context, not the RFP's question, so its failure must alert without blocking gold and the export.
+    A YouTube or MusicBrainz failure still stops the run."""
+    from pathlib import Path
+    from cfnlint.decode import cfn_yaml
+    template = cfn_yaml.load(str(Path(__file__).resolve().parent.parent / "infra" / "template.yaml"))
+    states = template["Resources"]["Pipeline"]["Properties"]["Definition"]["States"]
+    choices = states["CheckSources"]["Choices"]
+    fatal = [c for c in choices if c["Next"] == "NotifyFailure"]
+    assert len(fatal) == 1 and "source != 'lastfm'" in fatal[0]["Condition"]
+    skipped = [c for c in choices if c["Next"] != "NotifyFailure"]
+    assert len(skipped) == 1 and "source = 'lastfm'" in skipped[0]["Condition"]
+    notice = states[skipped[0]["Next"]]
+    assert notice["Resource"] == "arn:aws:states:::sns:publish"
+    assert notice["Next"] == "BuildVideoLaunch"
+    assert all(c["Next"] == "BuildVideoLaunch" for c in notice["Catch"])
+    assert states["CheckSources"]["Default"] == "BuildVideoLaunch"

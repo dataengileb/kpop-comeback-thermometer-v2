@@ -49,3 +49,12 @@ def test_export_drops_lastfm_rows_for_artists_no_longer_tracked_there(site_video
     rows = [{"artist": "twice", "listeners": 1}, {"artist": "triples-aaa", "listeners": 1}]
     export = build_export("2026-11-26", load_artists(), [site_video()], rows)
     assert [r["artist"] for r in export["lastfm"]] == ["twice"]
+
+
+def test_site_dates_lastfm_figures_older_than_the_page(site_video):
+    """Last.fm stopped on 30 Nov 2026; its figures must carry their own date, not borrow the page's."""
+    rows = [{"artist": "twice", "snapshot_date": "2026-11-30", "listeners": 1}]
+    export = build_export("2026-12-01", load_artists(), [site_video()], rows)
+    assert export["lastfm"][0]["snapshot_date"] == "2026-11-30"
+    app = (SITE / "app.js").read_text(encoding="utf-8")
+    assert app.count("lastfm_asof:") == 2 and 't("lastfm_asof"' in app

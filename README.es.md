@@ -36,7 +36,7 @@ Dibujado con [Diagramon](https://github.com/dataengileb/diagramon) a partir de [
 - Mide atención en YouTube y Last.fm, no ventas, posiciones en charts ni streams en otras plataformas.
 - Los valores al día N solo existen para videos publicados después de la primera foto (25 nov 2026). Los comebacks anteriores se muestran, pero no se comparan.
 - Cada lanzamiento se compara solo con los del mismo artista para el mismo mercado (Corea o Japón).
-- Los usuarios de Last.fm son sobre todo occidentales, y Last.fm se omite para las unidades de tripleS porque acredita sus reproducciones a tripleS.
+- Los usuarios de Last.fm son sobre todo occidentales, y Last.fm se omite para las unidades de tripleS porque acredita sus reproducciones a tripleS. Desde el 1 dic 2026 la API de Last.fm requiere una cuenta de pago, así que sus cifras se quedan en el 30 nov 2026 ([CR-3](docs/sow.md#8-change-control)).
 - Guarda estadísticas de YouTube más allá de los 30 días que permiten sus políticas, y las compara entre sí, algo que esas políticas también prohíben. Ser un proyecto académico no lo exime: el dueño acepta el riesgo, que lo más probable es perder el acceso a la API. Un cliente comercial no podría ([riesgo](docs/sow.md#6-risks)).
 
 ## Cómo correrlo

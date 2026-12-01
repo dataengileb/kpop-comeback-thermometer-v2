@@ -64,6 +64,7 @@ const TEXT = {
     scrobbles: "Scrobbles",
     change: "{sign}{value} since the previous snapshot",
     lastfm_none: "Not tracked on Last.fm for this artist.",
+    lastfm_asof: "Last.fm figures as of {date}. Since 1 Dec 2026 its API needs a paid account, so they no longer update.",
     lastfm_family: "Last.fm is shown per artist: listeners can't be added up across a family, because the same fans listen to several of its artists.",
     peryear_title: "Releases per year",
     peryear_note: "How often each one releases. A bigger family releases more, so this is about rhythm, not strength.",
@@ -77,7 +78,7 @@ const TEXT = {
       "Day-N values exist only for videos released after tracking began. Older videos are shown but not ranked.",
       "A launch is ranked only against the same artist in the same market: a Japanese MV or a solo debut is never measured against a TWICE title track. Families and comparisons group artists for reading, not for ranking.",
       "The market comes from the channel and the title: a Japanese-language song uploaded to a Korean channel with a plain title counts as Korea.",
-      "Last.fm users skew toward Western listeners; Korean domestic listening is under-represented.",
+      "Last.fm users skew toward Western listeners; Korean domestic listening is under-represented. Since 1 Dec 2026 Last.fm's API needs a paid account, so its figures stop on 30 Nov 2026.",
       "It keeps YouTube view counts longer than the 30 days YouTube's developer policies allow, and ranks them, which they also forbid. Being a course project does not exempt it: the owner accepts the risk, most likely losing access to the API. A commercial client could not.",
       "This page is a dated snapshot, refreshed by hand from the daily pipeline, not live.",
     ],
@@ -153,6 +154,7 @@ const TEXT = {
     scrobbles: "Reproducciones",
     change: "{sign}{value} desde la foto anterior",
     lastfm_none: "Este artista no se mide en Last.fm.",
+    lastfm_asof: "Cifras de Last.fm al {date}. Desde el 1 dic 2026 su API requiere una cuenta de pago, así que ya no se actualizan.",
     lastfm_family: "Last.fm se muestra por artista: los oyentes no se pueden sumar dentro de una familia, porque los mismos fans escuchan a varios de sus artistas.",
     peryear_title: "Lanzamientos por año",
     peryear_note: "Qué tan seguido lanza cada uno. Una familia más grande lanza más, así que esto habla de ritmo, no de fuerza.",
@@ -166,7 +168,7 @@ const TEXT = {
       "Los valores al día N solo existen para videos publicados después de que empezó el seguimiento. Los anteriores se muestran, pero no se comparan.",
       "Un lanzamiento solo se compara con el mismo artista en el mismo mercado: un MV japonés o un debut en solitario nunca se mide contra un sencillo principal de TWICE. Las familias y las comparaciones agrupan artistas para leer, no para el ranking.",
       "El mercado sale del canal y del título: una canción en japonés subida a un canal coreano con un título sin caracteres japoneses cuenta como Corea.",
-      "Los usuarios de Last.fm son sobre todo occidentales; el consumo en Corea está subrepresentado.",
+      "Los usuarios de Last.fm son sobre todo occidentales; el consumo en Corea está subrepresentado. Desde el 1 dic 2026 la API de Last.fm requiere una cuenta de pago, así que sus cifras se quedan en el 30 nov 2026.",
       "Guarda las vistas de YouTube más allá de los 30 días que permiten sus políticas para desarrolladores, y las compara entre sí, algo que también prohíben. Ser un proyecto académico no lo exime: el dueño acepta el riesgo, que lo más probable es perder el acceso a la API. Un cliente comercial no podría.",
       "Esta página es un corte fechado que se actualiza a mano desde el pipeline diario, no en vivo.",
     ],
@@ -409,6 +411,9 @@ function renderLastfm() {
   // Last.fm's API terms ask for a link back to its catalogue page for the artist.
   const name = artistBySlug()[slug].name;
   linkLine.append(el("a", { href: `https://www.last.fm/music/${encodeURIComponent(name)}`, rel: "noopener" }, t("lastfm_link", { name })));
+  if (row.snapshot_date < state.data.snapshot_date) {
+    linkLine.prepend(t("lastfm_asof", { date: fmtDate(row.snapshot_date) }), " ");
+  }
   box.replaceChildren(card(t("listeners"), row.listeners, row.listeners_change), card(t("scrobbles"), row.playcount, row.playcount_change));
 }
 
