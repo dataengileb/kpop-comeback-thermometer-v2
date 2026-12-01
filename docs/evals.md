@@ -62,11 +62,11 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 
 ### E5 Data quality
 - **Input:** source responses recorded in `tests/fixtures/`, plus records broken on purpose. **Output:** the keys written and the error raised.
-- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, a past date is overwritten, one failing source cancels the other two (v1's incident of 25 Nov), or a transient network error (read timeout, connection reset) fails a source instead of being retried (v1's incident of 30 Nov).
+- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, a past date is overwritten, one failing source cancels the other two (v1's incident of 25 Nov), or a transient network error (read timeout, connection reset) fails a source instead of being retried (v1's incident of 30 Nov), or a source that is context rather than the question (Last.fm) stops the run when it fails (Last.fm became paid-only on 1 Dec 2026).
 
 ### E6 Site
 - **Input:** the export and the files in `site/`. **Output:** pass or fail per check.
-- **Failure modes:** an export row that breaks the `site_video` contract, Last.fm rows for an artist no longer tracked there, a missing data date, a call to `amazonaws.com` or an AWS SDK in the site, or the question drifting from the RFP text.
+- **Failure modes:** an export row that breaks the `site_video` contract, Last.fm rows for an artist no longer tracked there, Last.fm figures shown without their own date when they are older than the page, a missing data date, a call to `amazonaws.com` or an AWS SDK in the site, or the question drifting from the RFP text.
 
 ## 3. How each eval is graded
 
