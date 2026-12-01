@@ -36,7 +36,7 @@ Drawn with [Diagramon](https://github.com/dataengileb/diagramon) from [this sour
 - It measures attention on YouTube and Last.fm, not sales, chart positions or streams on other platforms.
 - Day-N values exist only for videos released after the first snapshot (25 Nov 2026). Older comebacks are shown but not ranked.
 - Each release is compared only with the same artist's releases for the same market (Korea or Japan).
-- Last.fm users skew toward Western listeners, and Last.fm is skipped for tripleS's units, whose plays it credits to tripleS.
+- Last.fm users skew toward Western listeners, and Last.fm is skipped for tripleS's units, whose plays it credits to tripleS. Since 1 Dec 2026 Last.fm's API needs a paid account, so its figures stop on 30 Nov 2026 ([CR-3](docs/sow.md#8-change-control)).
 - It keeps YouTube statistics past the 30 days YouTube's policies allow, and ranks them, which those policies also forbid. Being a course project does not exempt it: the owner accepts the risk, most likely losing access to the API. A commercial client could not ([risk](docs/sow.md#6-risks)).
 
 ## Run it

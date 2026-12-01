@@ -48,13 +48,18 @@ The sources are the three in the RFP's [Data available](rfp.md#data-available). 
 | The eval suite falls behind the system and gives false confidence | A change request starts with its eval cases; a test fails if an acceptance criterion has no eval |
 | A source changes or rate-limits its API | Contracts and the quality gate stop bad data before it reaches gold (E5) |
 | YouTube's [Developer Policies](https://developers.google.com/youtube/terms/developer-policies) (III.E.4) forbid keeping statistics fetched with an API key for more than 30 days, and forbid derived metrics; this design keeps daily view counts and ranks them | This is a breach, and non-commercial use does not exempt it. The project owner accepted the risk on 2026-11-25 for this course project, and the site discloses it. The likely consequence is a warning or a suspended API key. If YouTube objects, YouTube statistics are deleted from bronze, silver and gold and the site drops its view counts. A commercial client cannot accept this risk: it needs YouTube's written approval, or it keeps 30 days of statistics and loses comparisons with older launches |
+| Since 1 Dec 2026 Last.fm's API needs a paid Pro account: every free-key call returns 403, error 33, "Pro Required" | Materialised on 1 Dec 2026. Last.fm is context, not the question, so its failure no longer stops the run (CR-3). Its figures stay at 30 Nov 2026 and the site dates them. Restoring them needs Last.fm Pro, which breaks the zero-cost constraint |
 | Last.fm's [API terms](https://www.last.fm/api/tos) allow non-commercial use only and require attribution | The site credits "Powered by AudioScrobbler" and links each artist to its Last.fm page; a commercial client needs a separate Last.fm agreement |
 
 ## 7. Cost
 No fixed cost. Athena bills per query with a 10 MB minimum: about USD 0.01 a month for the daily run, plus about USD 0.0005 for each eval run, all covered by free-tier credits, so the out-of-pocket cost is zero. Every other service stays inside the free tier. A budget alert, net of credits, emails the client at the first cent actually spent. This course project carries no fee. In a commercial SOW, each milestone would have a price, paid when it is accepted.
 
 ## 8. Change control
-Any change in scope is written down as a change request, estimated, and approved by the client before work starts. Its first step is adding the eval cases that define it, so the suite fails until the change is done. v2's baseline already includes v1's two change requests: MISAMO, the TWICE soloists and Japanese releases (CR-1), and tripleS's units (CR-2). No changes yet.
+Any change in scope is written down as a change request, estimated, and approved by the client before work starts. Its first step is adding the eval cases that define it, so the suite fails until the change is done. v2's baseline already includes v1's two change requests: MISAMO, the TWICE soloists and Japanese releases (CR-1), and tripleS's units (CR-2). Changes since:
+
+| # | Date | Change | Effect |
+| --- | --- | --- | --- |
+| CR-3 | 2026-12-01 | Last.fm's API became paid-only | A Last.fm failure alerts but no longer stops the run; Last.fm figures stay at 30 Nov 2026 |
 
 ## 9. Out of scope
 Everything listed under "Out of scope" in the [RFP](rfp.md).
