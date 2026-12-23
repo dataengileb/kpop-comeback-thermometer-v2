@@ -28,6 +28,7 @@
     {"slug": "triples-msnz-sun", "name": "Sun", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "cad6bbbf-35e1-42e7-a9e3-a7502cc84ac3", "channels": ["@triplescosmos"], "title_names": ["msnz sun", "sun"], "titled_under_parent": true},
     {"slug": "triples-msnz-moon", "name": "Moon", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "58ebbf3d-33c8-4b2b-86f9-d1eef514f414", "channels": ["@triplescosmos"], "title_names": ["msnz moon", "moon"], "titled_under_parent": true},
     {"slug": "triples-msnz-neptune", "name": "Neptune", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "3ae4c52e-1ea0-4c77-a0c1-d2ff06c49fb6", "channels": ["@triplescosmos"], "title_names": ["msnz neptune", "neptune"], "titled_under_parent": true},
-    {"slug": "triples-msnz-zenith", "name": "Zenith", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "42a28c07-9e80-470e-995f-a43bbc7984b6", "channels": ["@triplescosmos"], "title_names": ["msnz zenith", "zenith"], "titled_under_parent": true}
+    {"slug": "triples-msnz-zenith", "name": "Zenith", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "42a28c07-9e80-470e-995f-a43bbc7984b6", "channels": ["@triplescosmos"], "title_names": ["msnz zenith", "zenith"], "titled_under_parent": true},
+    {"slug": "triples-aura", "name": "Aura", "kind": "unit", "parent": "triples", "lastfm_name": null, "musicbrainz_id": "a1f75480-5a1b-4512-8a45-a7865496bd5f", "channels": ["@triplescosmos"], "title_names": ["Aura"], "titled_under_parent": true}
   ]
 }

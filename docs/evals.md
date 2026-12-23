@@ -28,7 +28,7 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 
 ### E1 Launch detection
 - **Input:** an upload (video ID, channel, title). **Output:** reject, or `{artist, market, video_type}`.
-- **Golden set:** `evals/golden/youtube_titles.jsonl`. It holds every upload in v1's bronze snapshot of 2026-11-25 that names a tracked artist and looks like a video, plus 40 music videos by other JYP artists.
+- **Golden set:** `evals/golden/youtube_titles.jsonl`. It holds every upload in v1's bronze snapshot of 2026-11-25 that names a tracked artist and looks like a video, plus 40 music videos by other JYP artists. Later change requests add their own rows, starting with Aura (CR-4).
 - **Failure modes:** missed launch, false launch, wrong artist (unit vs. group), wrong market, wrong type.
 - **Adversarial cases:**
   - Teasers and trailers, and short, vertical or director's cut versions.
@@ -115,3 +115,4 @@ An out-of-date suite is worse than none: it passes while measuring behavior that
 | 2026-12-01 | Last.fm's API became paid-only; the daily run failed at CheckSources | CR-3, eval first: E5 (Last.fm alone must not stop the run) and E6 (Last.fm figures carry their own date) written failing, then the state machine and site changed. 109 tests. |
 | 2026-12-23 | MusicBrainz answered 503 and stopped the run on 18 and 20–23 Dec | CR-3 had classed MusicBrainz as essential, but neither gold nor the export reads it. E5 written failing first: only YouTube may stop the run, and nothing published may depend on MusicBrainz. Then `CheckSources` changed. 110 tests. |
 | 2026-12-23 | The site showed NAYEON "BOY" day 27 as day 28 | The fallback to day N−1 also applied before day N arrived, and the early value was ranked. Four fixture cases added first (16 mismatches in Athena), then the gold SQL changed: N−1 only once day N+1 has passed. 17 videos, E2–E4 green. |
+| 2026-12-23 | CR-4: track tripleS's new unit Aura, found by the title sweep | Seven real uploads added first (recall fell to 0.963, four launches missed), then the config and contracts changed. E1 back to 1.000 on 688 labeled rows. |
