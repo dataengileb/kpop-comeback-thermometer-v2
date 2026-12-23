@@ -6,7 +6,7 @@
   "required": ["snapshot_date", "artist", "track", "rank", "listeners", "playcount"],
   "properties": {
     "snapshot_date": {"type": "string", "format": "date"},
-    "artist": {"type": "string", "enum": ["twice", "misamo", "nayeon", "jihyo", "chaeyoung", "tzuyu", "nmixx", "triples", "triples-aaa", "triples-kre", "triples-lovelution", "triples-evolution", "triples-aria", "triples-vv", "triples-infinity", "triples-msnz-sun", "triples-msnz-moon", "triples-msnz-neptune", "triples-msnz-zenith"]},
+    "artist": {"type": "string", "enum": ["twice", "misamo", "nayeon", "jihyo", "chaeyoung", "tzuyu", "nmixx", "triples", "triples-aaa", "triples-kre", "triples-lovelution", "triples-evolution", "triples-aria", "triples-vv", "triples-infinity", "triples-msnz-sun", "triples-msnz-moon", "triples-msnz-neptune", "triples-msnz-zenith", "triples-aura"]},
     "track": {"type": "string", "minLength": 1},
     "track_mbid": {"type": ["string", "null"]},
     "rank": {"type": "integer", "minimum": 1},

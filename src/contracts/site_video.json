@@ -6,7 +6,7 @@
   "required": ["video_id", "artist", "market", "video_type", "compare_with", "title", "published_at", "first_snapshot_date", "last_snapshot_date", "views_latest", "comparable", "is_duplicate"],
   "properties": {
     "video_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{11}$"},
-    "artist": {"type": "string", "enum": ["twice", "misamo", "nayeon", "jihyo", "chaeyoung", "tzuyu", "nmixx", "triples", "triples-aaa", "triples-kre", "triples-lovelution", "triples-evolution", "triples-aria", "triples-vv", "triples-infinity", "triples-msnz-sun", "triples-msnz-moon", "triples-msnz-neptune", "triples-msnz-zenith"]},
+    "artist": {"type": "string", "enum": ["twice", "misamo", "nayeon", "jihyo", "chaeyoung", "tzuyu", "nmixx", "triples", "triples-aaa", "triples-kre", "triples-lovelution", "triples-evolution", "triples-aria", "triples-vv", "triples-infinity", "triples-msnz-sun", "triples-msnz-moon", "triples-msnz-neptune", "triples-msnz-zenith", "triples-aura"]},
     "market": {"type": "string", "enum": ["kr", "jp"]},
     "video_type": {"type": "string", "enum": ["mv", "visual_clip"]},
     "compare_with": {"type": "string", "enum": ["release"]},

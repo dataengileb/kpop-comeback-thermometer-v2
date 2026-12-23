@@ -60,6 +60,7 @@ Any change in scope is written down as a change request, estimated, and approved
 | # | Date | Change | Effect |
 | --- | --- | --- | --- |
 | CR-3 | 2026-12-01 | Last.fm's API became paid-only | A Last.fm failure alerts but no longer stops the run; Last.fm figures stay at 30 Nov 2026 |
+| CR-4 | 2026-12-23 | Add tripleS's new unit Aura | Tracked from the 24 Dec 2026 run. "Dream Drip" (11 Dec) is shown but not ranked, because its first days were not recorded; Last.fm skipped |
 
 ## 9. Out of scope
 Everything listed under "Out of scope" in the [RFP](rfp.md).

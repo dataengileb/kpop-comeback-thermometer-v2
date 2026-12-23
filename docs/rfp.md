@@ -1,7 +1,7 @@
 # RFP: Comeback Thermometer
 
 ## Client
-The marketing team of Lumen Music MX, a K-pop distributor in Mexico. Lumen is fictional, created for teaching. For every comeback the team pays for ads, listening parties and streaming drives with partner fan clubs, and nearly all of that money is spent in the first four weeks after release. The team's two analysts and the brand managers for each artist will use the result. The artists are TWICE, NMIXX and tripleS, including their units and soloists (MISAMO, NAYEON, JIHYO, CHAEYOUNG, TZUYU and tripleS's eleven units), each judged against itself, in Korea and in Japan.
+The marketing team of Lumen Music MX, a K-pop distributor in Mexico. Lumen is fictional, created for teaching. For every comeback the team pays for ads, listening parties and streaming drives with partner fan clubs, and nearly all of that money is spent in the first four weeks after release. The team's two analysts and the brand managers for each artist will use the result. The artists are TWICE, NMIXX and tripleS, including their units and soloists (MISAMO, NAYEON, JIHYO, CHAEYOUNG, TZUYU and tripleS's twelve units), each judged against itself, in Korea and in Japan.
 
 ## Problem
 The team judges a launch by the view count YouTube shows, and that number is a lifetime total. In November 2026, NAYEON's "BABY ANGEL" showed 15 million views five days after release, next to 958 million for TWICE's "What is Love?" from 2018. Side by side, every new release looks weak, and on day 3 nobody can say whether a launch is ahead of or behind the artist's usual pace. Budget is added or cut on gut feeling.
