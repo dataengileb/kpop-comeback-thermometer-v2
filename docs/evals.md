@@ -28,7 +28,7 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 
 ### E1 Launch detection
 - **Input:** an upload (video ID, channel, title). **Output:** reject, or `{artist, market, video_type}`.
-- **Golden set:** `evals/golden/youtube_titles.jsonl`. It holds every upload in v1's bronze snapshot of 2026-11-25 that names a tracked artist and looks like a video, plus 40 music videos by other JYP artists.
+- **Golden set:** `evals/golden/youtube_titles.jsonl`. It holds every upload in v1's bronze snapshot of 2026-11-25 that names a tracked artist and looks like a video, plus 40 music videos by other JYP artists. Later change requests add their own rows, starting with Aura (CR-4).
 - **Failure modes:** missed launch, false launch, wrong artist (unit vs. group), wrong market, wrong type.
 - **Adversarial cases:**
   - Teasers and trailers, and short, vertical or director's cut versions.
