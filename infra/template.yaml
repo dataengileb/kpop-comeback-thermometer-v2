@@ -725,7 +725,9 @@ Resources:
                       coalesce(video_type, 'mv') AS video_type, coalesce(compare_with, 'release') AS compare_with,
                       CAST(from_iso8601_timestamp(published_at) AT TIME ZONE 'UTC' AS timestamp(6)) AS published_at,
                       date(snapshot_date) AS snapshot_date,
-                      date_diff('day', date(from_iso8601_timestamp(published_at)), date(snapshot_date)) AS age_days
+                      date_diff('day', date(from_iso8601_timestamp(published_at)), date(snapshot_date)) AS age_days,
+                      -- Days since release on the newest snapshot of any video, so a day not reached yet stays empty.
+                      date_diff('day', date(from_iso8601_timestamp(published_at)), max(date(snapshot_date)) OVER ()) AS age_now
                     FROM silver_youtube_video_stats
                   ),
                   videos AS (
@@ -743,13 +745,13 @@ Resources:
                       max_by(comment_count, snapshot_date) AS comments_latest,
                       -- Comparable: the launch was observed from day 1 (docs/adr/0004).
                       min(age_days) <= 1 AS comparable,
-                      -- Day N: the snapshot N days after release, else N+1, else N-1.
+                      -- Day N: the snapshot N days after release, else N+1, else N-1 once day N+1 has passed.
                       min_by(view_count, abs(age_days - 1) * 2 + IF(age_days < 1, 1, 0))
-                        FILTER (WHERE abs(age_days - 1) <= 1) AS d1,
+                        FILTER (WHERE abs(age_days - 1) <= 1 AND (age_days >= 1 OR age_now > 1)) AS d1,
                       min_by(view_count, abs(age_days - 7) * 2 + IF(age_days < 7, 1, 0))
-                        FILTER (WHERE abs(age_days - 7) <= 1) AS d7,
+                        FILTER (WHERE abs(age_days - 7) <= 1 AND (age_days >= 7 OR age_now > 7)) AS d7,
                       min_by(view_count, abs(age_days - 28) * 2 + IF(age_days < 28, 1, 0))
-                        FILTER (WHERE abs(age_days - 28) <= 1) AS d28
+                        FILTER (WHERE abs(age_days - 28) <= 1 AND (age_days >= 28 OR age_now > 28)) AS d28
                     FROM aged
                     GROUP BY video_id
                   ),

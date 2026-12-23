@@ -10,7 +10,7 @@ The RFP asks for views at day 1, 7 and 28 per music video, ranked within the sam
 - **Gold:** two Iceberg tables created by CloudFormation: `gold_video_launch` (one row per video) and `gold_artist_daily` (Last.fm per artist and day).
 - **Daily build:** after ingestion, Step Functions runs one Athena `MERGE` per table. Each `MERGE` recomputes from all of silver and updates by key. It is followed by data checks (a failed check emails the alert) and a `VACUUM` that expires old Iceberg snapshots.
 - **Definitions** in `gold_video_launch`:
-  - **Day N:** the snapshot taken N days after the publish date (UTC). If that day is missing, N+1 is used, then N−1.
+  - **Day N:** the snapshot taken N days after the publish date (UTC). If that day is missing, N+1 is used, then N−1, but only once day N+1 has passed. Until then the value is empty, so a day that hasn't arrived is never shown or ranked.
   - **Comparable:** the video has a snapshot at most one day after release. Only comparable videos get day-N values.
   - **Duplicate:** the same song uploaded twice by the same artist for the same market, as the same video type. The most viewed copy is kept; the other is flagged and never ranked.
   - **Rank:** among the artist's comparable originals for the same market and comparison group (`compare_with` in `src/config/artists.json`: an MV and a visual clip are both a `release`), with `compared_dN` giving how many there are.

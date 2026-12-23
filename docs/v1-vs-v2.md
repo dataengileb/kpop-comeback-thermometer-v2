@@ -8,7 +8,7 @@
 | What "done" means | The tests pass and the site looks right | Six evals tied to the RFP's acceptance criteria pass at their thresholds ([evals.md](evals.md)) |
 | Thresholds | Implicit | 100% on golden sets, because one wrong rank can flip a budget decision |
 | Launch detection | Unit tests with about 40 hand-picked titles, added as misses appeared | 687 real uploads labeled by failure mode, including 577 hard negatives (E1) |
-| Day-N and rank rules | Invariant checks in production (`CheckGold`); no expected values | 13 synthetic videos, one per failure mode, with expected values worked out by hand, run in Athena with the production SQL (E2–E4) |
+| Day-N and rank rules | Invariant checks in production (`CheckGold`); no expected values | 17 synthetic videos, one per failure mode, with expected values worked out by hand, run in Athena with the production SQL (E2–E4) |
 | Where the gold rules are tested | Only on real data, after deploying | A separate eval database, before deploying ([ADR 5](adr/0005-evals-are-the-acceptance-gate.md)) |
 | Deploy | `deploy.sh` packages and deploys | `deploy.sh` runs the suite first and stops on any failure |
 | A new artist or format | Change the config, then add tests | Add the eval cases, watch them fail, then change the config |
