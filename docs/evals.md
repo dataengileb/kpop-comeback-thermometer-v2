@@ -14,7 +14,7 @@ The [RFP](rfp.md) asks for one decision: add or pull promotion budget during a r
 | Eval | Behavior, in measurable terms | RFP criterion | Threshold |
 | --- | --- | --- | --- |
 | **E1 Launch detection** | Every upload on a tracked channel is either rejected, or accepted with the correct artist, market (`kr`/`jp`) and video type (`mv`/`visual_clip`) | Feeds 1–4 | Precision, recall and field accuracy 100% on labeled rows |
-| **E2 Day-N values** | `views_dN` is the snapshot N days after the publish date (UTC), else N+1, else N−1, else empty; only comparable launches get values | 1 | 100% exact match |
+| **E2 Day-N values** | `views_dN` is the snapshot N days after the publish date (UTC), else N+1, else N−1 once day N+1 has passed, else empty; only comparable launches get values | 1 | 100% exact match |
 | **E3 Rank scope** | `rank_dN` and `compared_dN` are computed only among the same artist's comparable originals in the same market and comparison group, with ties sharing a rank. Older launches and duplicates are never ranked | 2, 3, 4 | 100% exact match; `CheckGold` returns no failures |
 | **E4 Reprocessing** | Building gold twice from the same silver leaves every row identical, and the same input gives the same storage keys and export | 6 | 100% identical |
 | **E5 Data quality** | A record that breaks its contract goes to quarantine with a reason and is counted. More than 5% invalid, or an empty source, stops the run before silver | Standard | 100% of cases |
@@ -58,6 +58,8 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 | Visual clip vs. music videos | Ranked in the same `release` group | Wrong comparison group |
 | Two launches with the same day-1 views | Shared rank; the next rank is skipped | Unstable ties |
 | Released 8 days before the last snapshot | Day 28 empty, days 1 and 7 present | A value for a day that hasn't happened |
+| Last snapshot is the day before day 1, 7 or 28 | Empty until the day arrives; the site shows the days left | Day N−1 shown and ranked as day N |
+| Day-7 snapshot missing, day 8 not reached yet | Empty until day 8 has passed | Falling back too early |
 | Last.fm day missing for one artist | Change computed against the previous day present | Wrong lag |
 
 ### E5 Data quality

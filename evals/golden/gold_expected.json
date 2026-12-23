@@ -1,5 +1,5 @@
 {
-  "about": "Worked out by hand from the definitions in docs/adr/0004 and the view rule in gold_fixture.json, never copied from the SQL's output. Ranks are within twice/kr/release unless noted; fixture0008 is the duplicate, fixture0007 and fixture0012 are not comparable.",
+  "about": "Worked out by hand from the definitions in docs/adr/0004 and the view rule in gold_fixture.json, never copied from the SQL's output. Ranks are within twice/kr/release unless noted; fixture0014-0017 rank within nmixx/kr/release; fixture0008 is the duplicate, fixture0007 and fixture0012 are not comparable.",
   "gold_video_launch": {
     "fixture0001": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-05", "last_snapshot_date": "2025-02-28", "views_latest": 550000,
                     "views_d1": 20000, "views_d7": 80000, "views_d28": 290000, "rank_d1": 1, "rank_d7": 1, "rank_d28": 1, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
@@ -26,7 +26,15 @@
     "fixture0012": {"comparable": false, "is_duplicate": false, "first_snapshot_date": "2025-01-01", "last_snapshot_date": "2025-02-28", "views_latest": 549000,
                     "views_d1": null, "views_d7": null, "views_d28": null, "rank_d1": null, "rank_d7": null, "rank_d28": null, "compared_d1": null, "compared_d7": null, "compared_d28": null},
     "fixture0013": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-01-01", "last_snapshot_date": "2025-02-28", "views_latest": 360000,
-                    "views_d1": 12000, "views_d7": 48000, "views_d28": 174000, "rank_d1": 5, "rank_d7": 4, "rank_d28": 4, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7}
+                    "views_d1": 12000, "views_d7": 48000, "views_d28": 174000, "rank_d1": 5, "rank_d7": 4, "rank_d28": 4, "compared_d1": 8, "compared_d7": 7, "compared_d28": 7},
+    "fixture0014": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-02-01", "last_snapshot_date": "2025-02-28", "views_latest": 280000,
+                    "views_d1": 20000, "views_d7": 80000, "views_d28": null, "rank_d1": 1, "rank_d7": 1, "rank_d28": null, "compared_d1": 3, "compared_d7": 1, "compared_d28": null},
+    "fixture0015": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-02-22", "last_snapshot_date": "2025-02-28", "views_latest": 35000,
+                    "views_d1": 10000, "views_d7": null, "views_d28": null, "rank_d1": 2, "rank_d7": null, "rank_d28": null, "compared_d1": 3, "compared_d7": null, "compared_d28": null},
+    "fixture0016": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-02-21", "last_snapshot_date": "2025-02-27", "views_latest": 28000,
+                    "views_d1": 8000, "views_d7": null, "views_d28": null, "rank_d1": 3, "rank_d7": null, "rank_d28": null, "compared_d1": 3, "compared_d7": null, "compared_d28": null},
+    "fixture0017": {"comparable": true,  "is_duplicate": false, "first_snapshot_date": "2025-02-28", "last_snapshot_date": "2025-02-28", "views_latest": 3000,
+                    "views_d1": null, "views_d7": null, "views_d28": null, "rank_d1": null, "rank_d7": null, "rank_d28": null, "compared_d1": null, "compared_d7": null, "compared_d28": null}
   },
   "gold_artist_daily": [
     {"artist": "nmixx", "snapshot_date": "2025-01-01", "listeners": 500,  "playcount": 2000, "listeners_change": null, "playcount_change": null},

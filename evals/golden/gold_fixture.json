@@ -15,7 +15,11 @@
     {"video_id": "fixture0010", "case": "released 8 days before the last snapshot: day 28 empty", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"HOTEL\" M/V", "published_at": "2025-02-20T09:00:00Z", "m": 8, "missing": []},
     {"video_id": "fixture0011", "case": "published 23:30 UTC: day 1 is the next UTC day", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"INDIA\" M/V", "published_at": "2025-01-25T23:30:00Z", "m": 4, "missing": []},
     {"video_id": "fixture0012", "case": "first seen at age 2: not comparable", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"JULIET\" M/V", "published_at": "2024-12-30T09:00:00Z", "m": 9, "missing": []},
-    {"video_id": "fixture0013", "case": "first seen at age 1: comparable", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"KILO\" M/V", "published_at": "2024-12-31T09:00:00Z", "m": 6, "missing": []}
+    {"video_id": "fixture0013", "case": "first seen at age 1: comparable", "artist": "twice", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "TWICE \"KILO\" M/V", "published_at": "2024-12-31T09:00:00Z", "m": 6, "missing": []},
+    {"video_id": "fixture0014", "case": "last snapshot is day 27: day 28 not reached, empty", "artist": "nmixx", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "NMIXX \"LIMA\" M/V", "published_at": "2025-02-01T09:00:00Z", "m": 10, "missing": []},
+    {"video_id": "fixture0015", "case": "last snapshot is day 6: day 7 not reached, empty", "artist": "nmixx", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "NMIXX \"MIKE\" M/V", "published_at": "2025-02-22T09:00:00Z", "m": 5, "missing": []},
+    {"video_id": "fixture0016", "case": "day 7 missing and day 8 not reached: day 7 still empty", "artist": "nmixx", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "NMIXX \"NOVEMBER\" M/V", "published_at": "2025-02-21T09:00:00Z", "m": 4, "missing": ["2025-02-28"]},
+    {"video_id": "fixture0017", "case": "released on the last snapshot: day 1 not reached, empty", "artist": "nmixx", "market": "kr", "video_type": "mv", "compare_with": "release", "title": "NMIXX \"OSCAR\" M/V", "published_at": "2025-02-28T09:00:00Z", "m": 3, "missing": []}
   ],
   "lastfm": [
     {"artist": "twice", "snapshot_date": "2025-01-01", "listeners": 1000, "playcount": 5000},
