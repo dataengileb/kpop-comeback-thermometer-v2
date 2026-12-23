@@ -62,7 +62,7 @@ Each eval names its input, its failure modes and its adversarial cases. **The fa
 
 ### E5 Data quality
 - **Input:** source responses recorded in `tests/fixtures/`, plus records broken on purpose. **Output:** the keys written and the error raised.
-- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, a past date is overwritten, one failing source cancels the other two (v1's incident of 25 Nov), or a transient network error (read timeout, connection reset) fails a source instead of being retried (v1's incident of 30 Nov), or a source that is context rather than the question (Last.fm) stops the run when it fails (Last.fm became paid-only on 1 Dec 2026).
+- **Failure modes:** an invalid record reaches silver, a record is set aside with no reason, the gate lets more than 5% through, an empty source passes as a good day, a past date is overwritten, one failing source cancels the other two (v1's incident of 25 Nov), or a transient network error (read timeout, connection reset) fails a source instead of being retried (v1's incident of 30 Nov), or a source that is context rather than the question (Last.fm, MusicBrainz) stops the run when it fails (Last.fm became paid-only on 1 Dec 2026; MusicBrainz answered 503 on 18 and 20–23 Dec 2026).
 
 ### E6 Site
 - **Input:** the export and the files in `site/`. **Output:** pass or fail per check.

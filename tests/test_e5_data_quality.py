@@ -110,21 +110,31 @@ def test_a_client_error_is_not_retried(monkeypatch):
     assert len(calls) == 1
 
 
-def test_lastfm_alone_never_stops_the_run():
-    """Since 1 Dec 2026 Last.fm answers every free-key call with 403 "Pro Required" (error 33). Last.fm is
-    context, not the RFP's question, so its failure must alert without blocking gold and the export.
-    A YouTube or MusicBrainz failure still stops the run."""
+def _states():
     from pathlib import Path
     from cfnlint.decode import cfn_yaml
     template = cfn_yaml.load(str(Path(__file__).resolve().parent.parent / "infra" / "template.yaml"))
-    states = template["Resources"]["Pipeline"]["Properties"]["Definition"]["States"]
-    choices = states["CheckSources"]["Choices"]
-    fatal = [c for c in choices if c["Next"] == "NotifyFailure"]
-    assert len(fatal) == 1 and "source != 'lastfm'" in fatal[0]["Condition"]
-    skipped = [c for c in choices if c["Next"] != "NotifyFailure"]
-    assert len(skipped) == 1 and "source = 'lastfm'" in skipped[0]["Condition"]
-    notice = states[skipped[0]["Next"]]
+    return template["Resources"]["Pipeline"]["Properties"]["Definition"]["States"]
+
+
+def test_only_youtube_stops_the_run():
+    """Last.fm (paid-only since 1 Dec 2026) and MusicBrainz (503 on 18 and 20-23 Dec 2026) are context: a failure
+    in either must alert without blocking gold and the export. Any other source stops the run."""
+    states = _states()
+    fatal, skipped = states["CheckSources"]["Choices"]
+    optional = "source in ['lastfm', 'musicbrainz']"
+    assert fatal["Next"] == "NotifyFailure" and f"$not({optional})" in fatal["Condition"]
+    assert optional in skipped["Condition"] and "$not" not in skipped["Condition"]
+    notice = states[skipped["Next"]]
     assert notice["Resource"] == "arn:aws:states:::sns:publish"
     assert notice["Next"] == "BuildVideoLaunch"
     assert all(c["Next"] == "BuildVideoLaunch" for c in notice["Catch"])
     assert states["CheckSources"]["Default"] == "BuildVideoLaunch"
+
+
+def test_nothing_published_depends_on_musicbrainz():
+    """Why MusicBrainz may fail safely. If gold or the export starts reading it, it stops being optional."""
+    from pathlib import Path
+    export = (Path(__file__).resolve().parent.parent / "src" / "export_site" / "handler.py").read_text()
+    sql = [s["Arguments"]["QueryString"] for s in _states().values() if "QueryString" in s.get("Arguments", {})]
+    assert sql and not any("musicbrainz" in text.lower() for text in [*sql, export])
